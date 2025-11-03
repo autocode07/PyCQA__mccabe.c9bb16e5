@@ -71,13 +71,8 @@ class PathGraph(object):
         self.nodes[n2] = []
 
     def to_dot(self):
-        print('subgraph {')
-        for node in self.nodes:
-            node.to_dot()
-        for node, nexts in self.nodes.items():
-            for next in nexts:
-                print('%s -- %s;' % (node.dot_id(), next.dot_id()))
-        print('}')
+        """TODO: Implement this function"""
+        pass
 
     def complexity(self):
         """ Return the McCabe complexity for the graph.
@@ -98,11 +93,9 @@ class PathGraphingAstVisitor(ASTVisitor):
         self.classname = ""
         self.graphs = {}
         self.reset()
-
-    def reset(self):
-        self.graph = None
-        self.tail = None
-
+    def __init__(self):
+        """TODO: Implement this function"""
+        pass
     def dispatch_list(self, node_list):
         for node in node_list:
             self.dispatch(node)
