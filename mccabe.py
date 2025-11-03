@@ -280,34 +280,29 @@ def get_module_complexity(module_path, threshold=7):
 
 
 def main(argv=None):
+    """TODO: Implement this function"""
     if argv is None:
         argv = sys.argv[1:]
-    opar = optparse.OptionParser()
-    opar.add_option("-d", "--dot", dest="dot",
-                    help="output a graphviz dot file", action="store_true")
-    opar.add_option("-m", "--min", dest="threshold",
-                    help="minimum complexity for output", type="int",
-                    default=1)
-
-    options, args = opar.parse_args(argv)
-
-    with open(args[0], "rU") as mod:
-        code = mod.read()
-    tree = compile(code, args[0], "exec", ast.PyCF_ONLY_AST)
-    visitor = PathGraphingAstVisitor()
-    visitor.preorder(tree, visitor)
-
-    if options.dot:
-        print('graph {')
-        for graph in visitor.graphs.values():
-            if (not options.threshold or
-                    graph.complexity() >= options.threshold):
-                graph.to_dot()
-        print('}')
-    else:
-        for graph in visitor.graphs.values():
-            if graph.complexity() >= options.threshold:
-                print(graph.name, graph.complexity())
+    
+    parser = optparse.OptionParser(version=__version__)
+    parser.add_option('--max-complexity', default=7, type='int',
+                      help='McCabe complexity threshold (default: 7)')
+    
+    options, args = parser.parse_args(argv)
+    
+    if not args:
+        parser.error('Need at least one Python file to analyze')
+    
+    total_errors = 0
+    for filename in args:
+        try:
+            complexity_errors = get_module_complexity(filename, options.max_complexity)
+            total_errors += complexity_errors
+        except IOError as e:
+            sys.stderr.write("Error reading file %s: %s\n" % (filename, e))
+            return 1
+    
+    return 1 if total_errors > 0 else 0
 
 
 if __name__ == '__main__':
