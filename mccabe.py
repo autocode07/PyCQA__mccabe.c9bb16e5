@@ -293,7 +293,6 @@ def main(argv=None):
 
     with open(args[0], "rU") as mod:
         code = mod.read()
-    tree = compile(code, args[0], "exec", ast.PyCF_ONLY_AST)
     visitor = PathGraphingAstVisitor()
     visitor.preorder(tree, visitor)
 
