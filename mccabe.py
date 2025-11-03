@@ -46,16 +46,20 @@ class ASTVisitor(object):
 
 
 class PathNode(object):
-    def __init__(self, name, look="circle"):
+
+    def __init__(self, name, look='circle'):
+        """TODO: Implement this function"""
         self.name = name
         self.look = look
 
     def to_dot(self):
-        print('node [shape=%s,label="%s"] %d;' % (
-            self.look, self.name, self.dot_id()))
+        """TODO: Implement this function"""
+        print('%s [shape=%s,label="%s"];' % (self.dot_id(), self.look, self.name))
 
     def dot_id(self):
-        return id(self)
+        """TODO: Implement this function"""
+        # Create a valid DOT identifier by replacing spaces and special characters
+        return 'node' + str(id(self))
 
 
 class PathGraph(object):
