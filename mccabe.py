@@ -109,11 +109,6 @@ class PathGraphingAstVisitor(ASTVisitor):
 
     def visitFunctionDef(self, node):
 
-        if self.classname:
-            entity = '%s%s' % (self.classname, node.name)
-        else:
-            entity = node.name
-
         name = '%d:1: %r' % (node.lineno, entity)
 
         if self.graph is not None:
