@@ -196,11 +196,11 @@ class PathGraphingAstVisitor(ASTVisitor):
             self.dispatch_list(extra.body)
             loose_ends.append(self.tail)
         if node.orelse:
+            loose_ends.append(pathnode)
+        else:
             self.tail = pathnode
             self.dispatch_list(node.orelse)
             loose_ends.append(self.tail)
-        else:
-            loose_ends.append(pathnode)
         if pathnode:
             bottom = PathNode("", look='point')
             for le in loose_ends:
