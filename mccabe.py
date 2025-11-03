@@ -243,14 +243,14 @@ class McCabeChecker(object):
         cls.max_complexity = int(options.max_complexity)
 
     def run(self):
-        if self.max_complexity < 0:
-            return
-        visitor = PathGraphingAstVisitor()
-        visitor.preorder(self.tree, visitor)
         for graph in visitor.graphs.values():
             if graph.complexity() > self.max_complexity:
                 text = self._error_tmpl % (graph.entity, graph.complexity())
                 yield graph.lineno, 0, text, type(self)
+        visitor.preorder(self.tree, visitor)
+        if self.max_complexity < 0:
+            return
+        visitor = PathGraphingAstVisitor()
 
 
 def get_code_complexity(code, threshold=7, filename='stdin'):
