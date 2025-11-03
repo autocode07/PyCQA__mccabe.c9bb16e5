@@ -32,10 +32,6 @@ class ASTVisitor(object):
         self.node = node
         klass = node.__class__
         meth = self._cache.get(klass)
-        if meth is None:
-            className = klass.__name__
-            meth = getattr(self.visitor, 'visit' + className, self.default)
-            self._cache[klass] = meth
         return meth(node, *args)
 
     def preorder(self, tree, visitor, *args):
