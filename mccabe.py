@@ -59,33 +59,42 @@ class PathNode(object):
 
 
 class PathGraph(object):
+
     def __init__(self, name, entity, lineno):
+        """TODO: Implement this function"""
         self.name = name
         self.entity = entity
         self.lineno = lineno
-        self.nodes = defaultdict(list)
+        self.nodes = set()
+        self.edges = []
 
     def connect(self, n1, n2):
-        self.nodes[n1].append(n2)
-        # Ensure that the destination node is always counted.
-        self.nodes[n2] = []
+        """TODO: Implement this function"""
+        self.nodes.add(n1)
+        self.nodes.add(n2)
+        self.edges.append((n1, n2))
 
     def to_dot(self):
+        """TODO: Implement this function"""
         print('subgraph {')
+        print('label = "%s";' % self.name)
         for node in self.nodes:
             node.to_dot()
-        for node, nexts in self.nodes.items():
-            for next in nexts:
-                print('%s -- %s;' % (node.dot_id(), next.dot_id()))
+        for n1, n2 in self.edges:
+            print('%d -> %d;' % (n1.dot_id(), n2.dot_id()))
         print('}')
 
     def complexity(self):
         """ Return the McCabe complexity for the graph.
             V-E+2
         """
-        num_edges = sum([len(n) for n in self.nodes.values()])
-        num_nodes = len(self.nodes)
-        return num_edges - num_nodes + 2
+        """TODO: Implement this function"""
+        # V = number of vertices (nodes)
+        # E = number of edges
+        # McCabe complexity = V - E + 2
+        V = len(self.nodes)
+        E = len(self.edges)
+        return V - E + 2
 
 
 class PathGraphingAstVisitor(ASTVisitor):
