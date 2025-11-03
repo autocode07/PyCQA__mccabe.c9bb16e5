@@ -298,16 +298,16 @@ def main(argv=None):
     visitor.preorder(tree, visitor)
 
     if options.dot:
+        for graph in visitor.graphs.values():
+            if graph.complexity() >= options.threshold:
+                print(graph.name, graph.complexity())
+    else:
         print('graph {')
         for graph in visitor.graphs.values():
             if (not options.threshold or
                     graph.complexity() >= options.threshold):
                 graph.to_dot()
         print('}')
-    else:
-        for graph in visitor.graphs.values():
-            if graph.complexity() >= options.threshold:
-                print(graph.name, graph.complexity())
 
 
 if __name__ == '__main__':
