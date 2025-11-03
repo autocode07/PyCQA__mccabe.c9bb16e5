@@ -60,6 +60,7 @@ class PathNode(object):
 
 class PathGraph(object):
     def __init__(self, name, entity, lineno):
+        """TODO: Implement this function"""
         self.name = name
         self.entity = entity
         self.lineno = lineno
