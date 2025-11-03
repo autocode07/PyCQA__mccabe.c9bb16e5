@@ -233,9 +233,11 @@ class McCabeChecker(object):
         self.tree = tree
 
     @classmethod
+    @classmethod
     def add_options(cls, parser):
-        parser.add_option('--max-complexity', default=-1, action='store',
-                          type='int', help="McCabe complexity threshold")
+        """TODO: Implement this function"""
+        parser.add_option('--max-complexity', default=0, type='int',
+                          help='McCabe complexity threshold')
         parser.config_options.append('max-complexity')
 
     @classmethod
