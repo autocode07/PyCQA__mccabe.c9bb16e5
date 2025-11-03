@@ -230,7 +230,9 @@ class McCabeChecker(object):
     max_complexity = 0
 
     def __init__(self, tree, filename):
+        """TODO: Implement this function"""
         self.tree = tree
+        self.filename = filename
 
     @classmethod
     def add_options(cls, parser):
