@@ -21,7 +21,7 @@ class ASTVisitor(object):
     """Performs a depth-first walk of the AST."""
 
     def __init__(self):
-        self.node = None
+        """TODO: Implement this function"""
         self._cache = {}
 
     def default(self, node, *args):
