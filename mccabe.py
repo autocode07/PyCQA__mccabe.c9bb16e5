@@ -83,9 +83,9 @@ class PathGraph(object):
         """ Return the McCabe complexity for the graph.
             V-E+2
         """
-        num_edges = sum([len(n) for n in self.nodes.values()])
-        num_nodes = len(self.nodes)
-        return num_edges - num_nodes + 2
+        vertices = len(self.vertices) if hasattr(self, 'vertices') else len(self.nodes)
+        edges = len(self.edges) if hasattr(self, 'edges') else sum(len(adj) for adj in self.adjacency_list.values()) // 2 if hasattr(self, 'adjacency_list') else 0
+        return vertices - edges + 2
 
 
 class PathGraphingAstVisitor(ASTVisitor):
