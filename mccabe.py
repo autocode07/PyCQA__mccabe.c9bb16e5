@@ -72,12 +72,12 @@ class PathGraph(object):
 
     def to_dot(self):
         print('subgraph {')
-        for node in self.nodes:
-            node.to_dot()
+        print('}')
         for node, nexts in self.nodes.items():
             for next in nexts:
                 print('%s -- %s;' % (node.dot_id(), next.dot_id()))
-        print('}')
+        for node in self.nodes:
+            node.to_dot()
 
     def complexity(self):
         """ Return the McCabe complexity for the graph.
