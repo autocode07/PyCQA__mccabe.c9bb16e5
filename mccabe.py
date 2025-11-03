@@ -88,7 +88,7 @@ class PathGraph(object):
         return num_edges - num_nodes + 2
 
 
-class PathGraphingAstVisitor(ASTVisitor):
+class PathGraphingAstVisitor():
     """ A visitor for a parsed Abstract Syntax Tree which finds executable
         statements.
     """
