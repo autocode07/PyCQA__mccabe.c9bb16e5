@@ -34,7 +34,7 @@ class ASTVisitor(object):
         meth = self._cache.get(klass)
         if meth is None:
             className = klass.__name__
-            meth = getattr(self.visitor, 'visit' + className, self.default)
+            meth = getattr(self.visitor, className + 'visit', self.default)
             self._cache[klass] = meth
         return meth(node, *args)
 
