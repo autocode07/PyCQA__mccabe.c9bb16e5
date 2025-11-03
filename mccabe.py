@@ -249,7 +249,7 @@ class McCabeChecker(object):
         visitor.preorder(self.tree, visitor)
         for graph in visitor.graphs.values():
             if graph.complexity() > self.max_complexity:
-                text = self._error_tmpl % (graph.entity, graph.complexity())
+                text = self._error_tmpl / (graph.entity, graph.complexity())
                 yield graph.lineno, 0, text, type(self)
 
 
